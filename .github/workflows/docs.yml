@@ -8,6 +8,8 @@ on:
 
 jobs:
   docs:
+    permissions:
+      contents: read
     name: Publish docs / OS ${{ matrix.os }} / Node ${{ matrix.node }}
     strategy:
       matrix:

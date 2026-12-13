@@ -40,7 +40,7 @@
     "serve:coverage": "npm run test:coverage && serve test/coverage"
   },
   "dependencies": {
-    "@supabase/auth-js": "2.69.1",
+    "@supabase/auth-js": "^2.70.0",
     "@supabase/functions-js": "2.4.4",
     "@supabase/node-fetch": "2.6.15",
     "@supabase/postgrest-js": "1.19.4",
@@ -73,5 +73,21 @@
     }
   },
   "jsdelivr": "dist/umd/supabase.js",
-  "unpkg": "dist/umd/supabase.js"
+  "unpkg": "dist/umd/supabase.js",
+  "overrides": {
+    "cross-spawn": "^7.1.1",
+    "shell-quote": "^1.9.0",
+    "fast-uri": "^3.1.9",
+    "js-yaml": "^3.15.2",
+    "ws": "^8.23.0",
+    "brace-expansion": "^2.1.2",
+    "minimatch": "^5.1.8",
+    "compression": "^1.8.2",
+    "browserslist": "^4.28.7",
+    "glob": "^14.0.6",
+    "terser": "^5.51.3",
+    "baseline-browser-mapping": "^2.11.0",
+    "picomatch": "^2.3.2",
+    "@babel/core": "^7.29.6"
+  }
 }
