@@ -1724,7 +1724,7 @@
           target.append(document.createTextNode(text.substring(x)))
         },
         rawUrl = String(n.base + (h.url || '')).trim()
-      ;(E.href = /^s*(javascript|data|vbscript):/i.test(rawUrl) ? '#' : rawUrl),
+      ;(E.href = /^\s*(javascript|data|vbscript):/i.test(rawUrl) ? '#' : rawUrl),
         E.classList.add('tsd-kind-icon')
       if (h.parent) {
         let P = document.createElement('span')
