@@ -1701,16 +1701,39 @@
     s.sort((l, u) => u.score - l.score)
     for (let l = 0, u = Math.min(10, s.length); l < u; l++) {
       let h = n.data.rows[Number(s[l].ref)],
-        f = ve(h.name, i)
-      h.parent && (f = `<span class="parent">${ve(h.parent, i)}.</span>${f}`)
-      let p = document.createElement('li')
+        p = document.createElement('li')
       p.classList.value = (a = h.classes) != null ? a : ''
-      let E = document.createElement('a')
-      ;(E.href = n.base + h.url),
-        E.classList.add('tsd-kind-icon'),
-        (E.innerHTML = f),
-        p.append(E),
-        e.appendChild(p)
+      let E = document.createElement('a'),
+        A = function (target, text, q) {
+          if (!q) {
+            target.append(document.createTextNode(text))
+            return
+          }
+          let r = text.toLocaleLowerCase(),
+            k = q.toLocaleLowerCase(),
+            x = 0,
+            o = r.indexOf(k)
+          for (; o != -1; ) {
+            target.append(document.createTextNode(text.substring(x, o)))
+            let b = document.createElement('b')
+            ;(b.textContent = text.substring(o, o + k.length)),
+              target.append(b),
+              (x = o + k.length),
+              (o = r.indexOf(k, x))
+          }
+          target.append(document.createTextNode(text.substring(x)))
+        },
+        rawUrl = String(n.base + (h.url || '')).trim()
+      ;(E.href = /^s*(javascript|data|vbscript):/i.test(rawUrl) ? '#' : rawUrl),
+        E.classList.add('tsd-kind-icon')
+      if (h.parent) {
+        let P = document.createElement('span')
+        ;(P.className = 'parent'),
+          A(P, String(h.parent), i),
+          P.append(document.createTextNode('.')),
+          E.append(P)
+      }
+      A(E, String(h.name || ''), i), p.append(E), e.appendChild(p)
     }
   }
   function me(t, e) {
